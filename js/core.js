@@ -15,7 +15,12 @@
 
   /* ---------- language ---------- */
   var codes = C.LANGS.map(function (l) { return l[0]; });
-  C.lang = C.store.get('lang', null);
+  var qLang = null; try { qLang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  C.lang = codes.indexOf(qLang) >= 0 ? qLang : C.store.get('lang', null);   // ?lang= wins (used by the Google Translate link)
+  if (codes.indexOf(C.lang) < 0) {
+    var pl = null; try { pl = localStorage.getItem('plain.lang'); } catch (e) {}   // language picked on plain or the other CRB sites
+    if (codes.indexOf(pl) >= 0) C.lang = pl;
+  }
   if (codes.indexOf(C.lang) < 0) {
     var nav = (navigator.languages || [navigator.language || 'en']).map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
     C.lang = nav.filter(function (x) { return codes.indexOf(x) >= 0; })[0] || 'en';

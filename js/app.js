@@ -21,12 +21,24 @@
   /* ---------- language ---------- */
   var sel = $('lang');
   C.LANGS.forEach(function (l) { sel.appendChild(h('option', { value: l[0], text: l[1] })); });
+  var more = h('optgroup', { label: t('more') });
+  (C.MORE_LANGS || []).forEach(function (l) { more.appendChild(h('option', { value: 'gt:' + l[0], text: l[1] })); });
+  sel.appendChild(more);
   sel.value = C.lang;
-  sel.onchange = function () { C.lang = sel.value; C.store.set('lang', C.lang); paintStatic(); if (rerender) rerender(); };
+  function googleTranslate(code) {
+    var host = location.hostname.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog';
+    location.href = 'https://' + host + location.pathname + '?lang=en&_x_tr_sl=en&_x_tr_tl=' + encodeURIComponent(code) + '&_x_tr_hl=' + encodeURIComponent(code) + location.hash;
+  }
+  sel.onchange = function () {
+    var v = sel.value;
+    if (v.indexOf('gt:') === 0) { if (confirm(t('moreNote'))) googleTranslate(v.slice(3)); sel.value = C.lang; return; }
+    C.lang = v; C.store.set('lang', C.lang); paintStatic(); if (rerender) rerender();
+  };
   function paintStatic() {
     document.documentElement.lang = C.lang === 'zh' ? 'zh-Hans' : C.lang;
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
     $('lang').setAttribute('aria-label', t('language'));
+    more.label = t('more');
     paintTheme();
   }
 

@@ -6,7 +6,7 @@
 
 - Works on phone, tablet (iPad) and computer – touch, mouse and keyboard.
 - **Multiplayer games**: play on one device (pass-and-play, with a "pass the device" screen for games with secret cards), fill empty seats with computer players, or tap **Invite friends** to get a link, QR code and Share button (AirDrop on iPhone/iPad, any messenger elsewhere). Friends open the link and join – no account, no app.
-- 5 languages: English, 中文 (Mandarin), हिन्दी (Hindi), Español, Deutsch.
+- 5 built-in languages: English, 中文 (Mandarin), हिन्दी (Hindi), Español, Deutsch – plus every other language through Google Translate in the same menu (like plain; only when a visitor picks one). The language picked on plain or the other CRB sites is used if you haven't picked one here.
 - Light and dark theme (shared with the other CRB sites), list or grid view, filter by player count.
 - No cookies, no ads, no tracking. Names, settings and best scores stay in your browser.
 

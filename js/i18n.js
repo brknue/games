@@ -1,10 +1,24 @@
 /* CrbG — interface text. English is the fallback for any missing key. */
 window.CrbG = window.CrbG || {};
 CrbG.LANGS = [['en', 'English'], ['zh', '中文'], ['hi', 'हिन्दी'], ['es', 'Español'], ['de', 'Deutsch']];
+/* Languages without built-in text: offered through Google Translate (same list as plain, minus the five above). */
+CrbG.MORE_LANGS = [
+  ['tr','Türkçe'],['fr','Français'],['it','Italiano'],['pt','Português'],['nl','Nederlands'],['pl','Polski'],['ru','Русский'],['uk','Українська'],['ar','العربية'],['fa','فارسی'],
+  ['ja','日本語'],['ko','한국어'],['id','Bahasa Indonesia'],['vi','Tiếng Việt'],['sv','Svenska'],
+  ['af','Afrikaans'],['sq','Shqip'],['am','አማርኛ'],['hy','Հայերեն'],['az','Azərbaycanca'],['eu','Euskara'],['be','Беларуская'],['bn','বাংলা'],['bs','Bosanski'],['bg','Български'],
+  ['ca','Català'],['ceb','Cebuano'],['ny','Chichewa'],['hr','Hrvatski'],['cs','Čeština'],['da','Dansk'],['eo','Esperanto'],['et','Eesti'],['tl','Filipino'],['fi','Suomi'],
+  ['gl','Galego'],['ka','ქართული'],['el','Ελληνικά'],['gu','ગુજરાતી'],['ht','Kreyòl ayisyen'],['ha','Hausa'],['haw','ʻŌlelo Hawaiʻi'],['iw','עברית'],['hmn','Hmoob'],['hu','Magyar'],
+  ['is','Íslenska'],['ig','Igbo'],['ga','Gaeilge'],['jw','Basa Jawa'],['kn','ಕನ್ನಡ'],['kk','Қазақша'],['km','ខ្មែរ'],['rw','Kinyarwanda'],['ku','Kurdî'],['ky','Кыргызча'],
+  ['lo','ລາວ'],['la','Latina'],['lv','Latviešu'],['lt','Lietuvių'],['lb','Lëtzebuergesch'],['mk','Македонски'],['mg','Malagasy'],['ms','Bahasa Melayu'],['ml','മലയാളം'],['mt','Malti'],
+  ['mi','Māori'],['mr','मराठी'],['mn','Монгол'],['my','မြန်မာ'],['ne','नेपाली'],['no','Norsk'],['or','ଓଡ଼ିଆ'],['ps','پښتو'],['pa','ਪੰਜਾਬੀ'],['ro','Română'],
+  ['sm','Gagana Samoa'],['gd','Gàidhlig'],['sr','Српски'],['st','Sesotho'],['sn','Shona'],['sd','سنڌي'],['si','සිංහල'],['sk','Slovenčina'],['sl','Slovenščina'],['so','Soomaali'],
+  ['su','Basa Sunda'],['sw','Kiswahili'],['tg','Тоҷикӣ'],['ta','தமிழ்'],['tt','Татар'],['te','తెలుగు'],['th','ไทย'],['tk','Türkmençe'],['ur','اردو'],['ug','ئۇيغۇرچە'],
+  ['uz','Oʻzbekcha'],['cy','Cymraeg'],['xh','isiXhosa'],['yi','ייִדיש'],['yo','Yorùbá'],['zu','isiZulu'],['zh-TW','中文（繁體）']
+];
 CrbG.S = {
   en: {
     search: 'Search games', all: 'All', count: '{n} games', none: 'No game matches your search.',
-    list: 'List', grid: 'Grid', dark: 'Dark mode', light: 'Light mode', language: 'Language',
+    list: 'List', grid: 'Grid', dark: 'Dark mode', light: 'Light mode', language: 'Language', more: 'More languages (Google Translate)…', moreNote: 'This opens CrbG through Google Translate, so Google sees this page. Online play may not work there. Continue?',
     pl1: '1 player', pln: '{n} players', plr: '{a}–{b} players', cat6: 'More than 5 players', cat6s: '5+',
     projects: 'Projects', research: 'Research', learning: 'Learning',
     back: 'Back', rules: 'How to play', players: 'Players', human: 'Person', bot: 'Computer',
@@ -32,7 +46,7 @@ CrbG.S = {
   },
   zh: {
     search: '搜索游戏', all: '全部', count: '{n} 个游戏', none: '没有匹配的游戏。',
-    list: '列表', grid: '网格', dark: '深色模式', light: '浅色模式', language: '语言',
+    list: '列表', grid: '网格', dark: '深色模式', light: '浅色模式', language: '语言', more: '更多语言（Google 翻译）…', moreNote: '这会通过 Google 翻译打开 CrbG，Google 会看到此页面，联机游戏可能无法使用。继续吗？',
     pl1: '1 名玩家', pln: '{n} 名玩家', plr: '{a}–{b} 名玩家', cat6: '超过 5 名玩家', cat6s: '5+',
     projects: '项目', research: '研究', learning: '学习',
     back: '返回', rules: '玩法', players: '玩家', human: '真人', bot: '电脑',
@@ -60,7 +74,7 @@ CrbG.S = {
   },
   hi: {
     search: 'गेम खोजें', all: 'सभी', count: '{n} गेम', none: 'कोई गेम नहीं मिला।',
-    list: 'सूची', grid: 'ग्रिड', dark: 'डार्क मोड', light: 'लाइट मोड', language: 'भाषा',
+    list: 'सूची', grid: 'ग्रिड', dark: 'डार्क मोड', light: 'लाइट मोड', language: 'भाषा', more: 'और भाषाएँ (Google Translate)…', moreNote: 'यह CrbG को Google Translate से खोलेगा, इसलिए Google यह पेज देखेगा। वहाँ ऑनलाइन खेल शायद काम न करे। जारी रखें?',
     pl1: '1 खिलाड़ी', pln: '{n} खिलाड़ी', plr: '{a}–{b} खिलाड़ी', cat6: '5 से ज़्यादा खिलाड़ी', cat6s: '5+',
     projects: 'प्रोजेक्ट', research: 'रिसर्च', learning: 'सीखना',
     back: 'वापस', rules: 'कैसे खेलें', players: 'खिलाड़ी', human: 'इंसान', bot: 'कंप्यूटर',
@@ -88,7 +102,7 @@ CrbG.S = {
   },
   es: {
     search: 'Buscar juegos', all: 'Todos', count: '{n} juegos', none: 'Ningún juego coincide con tu búsqueda.',
-    list: 'Lista', grid: 'Cuadrícula', dark: 'Modo oscuro', light: 'Modo claro', language: 'Idioma',
+    list: 'Lista', grid: 'Cuadrícula', dark: 'Modo oscuro', light: 'Modo claro', language: 'Idioma', more: 'Más idiomas (Google Translate)…', moreNote: 'Esto abre CrbG a través de Google Translate, así que Google verá esta página. Puede que el juego en línea no funcione allí. ¿Continuar?',
     pl1: '1 jugador', pln: '{n} jugadores', plr: '{a}–{b} jugadores', cat6: 'Más de 5 jugadores', cat6s: '5+',
     projects: 'Proyectos', research: 'Investigación', learning: 'Aprender',
     back: 'Atrás', rules: 'Cómo jugar', players: 'Jugadores', human: 'Persona', bot: 'Ordenador',
@@ -116,7 +130,7 @@ CrbG.S = {
   },
   de: {
     search: 'Spiele durchsuchen', all: 'Alle', count: '{n} Spiele', none: 'Kein Spiel passt zu deiner Suche.',
-    list: 'Liste', grid: 'Raster', dark: 'Dunkelmodus', light: 'Hellmodus', language: 'Sprache',
+    list: 'Liste', grid: 'Raster', dark: 'Dunkelmodus', light: 'Hellmodus', language: 'Sprache', more: 'Weitere Sprachen (Google Übersetzer)…', moreNote: 'Das öffnet CrbG über Google Übersetzer, Google sieht also diese Seite. Online-Spiele funktionieren dort eventuell nicht. Weiter?',
     pl1: '1 Spieler', pln: '{n} Spieler', plr: '{a}–{b} Spieler', cat6: 'Mehr als 5 Spieler', cat6s: '5+',
     projects: 'Projekte', research: 'Forschung', learning: 'Lernen',
     back: 'Zurück', rules: 'Spielregeln', players: 'Spieler', human: 'Mensch', bot: 'Computer',
