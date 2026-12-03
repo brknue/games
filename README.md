@@ -1,6 +1,6 @@
 # CrbG
 
-**60 free games for 1 to 10 players** – play on one device or invite friends with a link.
+**63 free games for 1 to 10 players** – play on one device or invite friends with a link.
 
 **Play: https://brknue.github.io/games/**
 
@@ -30,6 +30,7 @@ GitHub Pages only serves files, so moves travel through a free public MQTT relay
 | 🧱 Brick Breaker | 1 | Bounce the ball with your paddle and smash every brick. |
 | 🎵 Echo | 1 | Watch the colour sequence and repeat it. It gets longer every round. |
 | 📍 Peg Solitaire | 1 | Jump pegs over each other until only one is left. |
+| 🖼️ Nonogram | 1 | Use the number clues to paint the grid and reveal a hidden picture. Every puzzle is solvable by logic alone. |
 
 ### 2 players
 
@@ -44,6 +45,8 @@ GitHub Pages only serves files, so moves travel through a free public MQTT relay
 | ⚪ Five in a Row | 2 | Place stones on a big board. First to get five in a line wins. |
 | 🥣 Mancala | 2 | Sow seeds around the board and collect the most in your store. |
 | ⭕ Nine Men’s Morris | 2 | Form mills of three to remove your opponent’s pieces. |
+| 🎲 Backgammon | 2 | Race your 15 checkers home with two dice. Hit lone checkers and bear off first. |
+| ⬢ Hex | 2 | Connect your two sides of the diamond board before your opponent connects theirs (with the swap rule). |
 | #️⃣ Ultimate Tic-Tac-Toe | 2 | Nine boards in one. Your move decides where your opponent plays next. |
 
 ### 3 players
@@ -120,6 +123,7 @@ GitHub Pages only serves files, so moves travel through a free public MQTT relay
 | `games/<id>.js` | one file per game, loaded when you open it |
 | `build.mjs` | stamps a version on file URLs so browsers never mix old and new files |
 | `test/run.js` | plays every game to the end with random and computer moves in a headless browser |
+| `test/backgammon-rules.js`, `test/hex-rules.js` | rule checks on hand-built positions (bar entry, larger-die rule, bearing off; Hex connections, swap rule) and computer-vs-random matches |
 
 ## Develop
 

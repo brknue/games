@@ -20,6 +20,8 @@ CrbG.CATALOG = [
     d: { en: 'Bounce the ball with your paddle and smash every brick.', zh: '用挡板反弹小球，打碎所有砖块。', hi: 'पैडल से गेंद उछालें और हर ईंट तोड़ें।', es: 'Rebota la pelota con la pala y rompe todos los ladrillos.', de: 'Lass den Ball vom Schläger abprallen und zerschlag alle Steine.' } },
   { id: 'echo', c: 1, min: 1, max: 1, i: '🎵', n: { en: 'Echo', zh: '回声记忆', hi: 'इको', es: 'Eco', de: 'Echo' },
     d: { en: 'Watch the colour sequence and repeat it. It gets longer every round.', zh: '观察颜色顺序并重复。每轮都会变长。', hi: 'रंगों का क्रम देखें और दोहराएँ। हर राउंड में यह लंबा होता है।', es: 'Mira la secuencia de colores y repítela. Cada ronda es más larga.', de: 'Merk dir die Farbfolge und wiederhol sie. Sie wird jede Runde länger.' } },
+  { id: 'nonogram', c: 1, min: 1, max: 1, i: '🖼️', n: { en: 'Nonogram', zh: '数织', hi: 'नोनोग्राम', es: 'Nonograma', de: 'Nonogramm' },
+    d: { en: 'Use the number clues to paint the grid and reveal a hidden picture.', zh: '根据数字提示给格子涂色，揭开隐藏的图画。', hi: 'नंबरों के संकेतों से ग्रिड भरें और छिपी तस्वीर दिखाएँ।', es: 'Usa las pistas numéricas para pintar la cuadrícula y descubrir un dibujo.', de: 'Mal das Gitter nach den Zahlenhinweisen aus und deck ein Bild auf.' } },
   { id: 'pegs', c: 1, min: 1, max: 1, i: '📍', n: { en: 'Peg Solitaire', zh: '孔明棋', hi: 'पेग सॉलिटेयर', es: 'Senku', de: 'Solitaire-Brett' },
     d: { en: 'Jump pegs over each other until only one is left.', zh: '棋子互相跳过并移除，直到只剩一颗。', hi: 'खूँटियों को एक-दूसरे के ऊपर से कुदाएँ जब तक एक ही न बचे।', es: 'Salta fichas unas sobre otras hasta que quede solo una.', de: 'Überspring Stifte, bis nur noch einer übrig ist.' } },
 
@@ -42,6 +44,10 @@ CrbG.CATALOG = [
     d: { en: 'Sow seeds around the board and collect the most in your store.', zh: '沿棋盘播种，在自己的仓里收集最多的种子。', hi: 'बोर्ड पर बीज बोएँ और अपने भंडार में सबसे ज़्यादा जमा करें।', es: 'Siembra semillas por el tablero y junta más en tu almacén.', de: 'Säe Samen ums Brett und sammle die meisten in deinem Speicher.' } },
   { id: 'morris', c: 2, min: 2, max: 2, i: '⭕', n: { en: 'Nine Men’s Morris', zh: '九子棋', hi: 'नौ गोटी', es: 'Molino', de: 'Mühle' },
     d: { en: 'Form mills of three to remove your opponent’s pieces.', zh: '连成三子“磨”，就能吃掉对方棋子。', hi: 'तीन की मिल बनाकर विरोधी की गोटी हटाएँ।', es: 'Forma molinos de tres para quitar fichas al rival.', de: 'Bilde Mühlen aus drei Steinen und nimm gegnerische Steine weg.' } },
+  { id: 'backgammon', c: 2, min: 2, max: 2, i: '🎲', n: { en: 'Backgammon', zh: '双陆棋', hi: 'बैकगैमन', es: 'Backgammon', de: 'Backgammon' },
+    d: { en: 'Race your 15 checkers home with two dice. Hit lone checkers and bear off first.', zh: '用两颗骰子把 15 枚棋子跑回家。吃掉落单的棋子，先移出全部者胜。', hi: 'दो पासों से अपनी 15 गोटियाँ घर पहुँचाएँ। अकेली गोटियाँ मारें और पहले सब बाहर निकालें।', es: 'Lleva tus 15 fichas a casa con dos dados. Come fichas solas y sácalas primero.', de: 'Bring deine 15 Steine mit zwei Würfeln heim. Schlag einzelne Steine und würfle zuerst alle aus.' } },
+  { id: 'hex', c: 2, min: 2, max: 2, i: '⬢', n: { en: 'Hex', zh: '六角连棋', hi: 'हेक्स', es: 'Hex', de: 'Hex' },
+    d: { en: 'Connect your two sides of the diamond board before your opponent connects theirs.', zh: '在对手之前，把菱形棋盘上属于你的两条边连起来。', hi: 'विरोधी से पहले हीरे जैसे बोर्ड की अपनी दोनों भुजाएँ जोड़ें।', es: 'Une tus dos lados del tablero en rombo antes que tu rival.', de: 'Verbinde deine zwei Seiten des Rautenbretts, bevor es dein Gegner schafft.' } },
   { id: 'ultimate', c: 2, min: 2, max: 2, i: '#️⃣', n: { en: 'Ultimate Tic-Tac-Toe', zh: '终极井字棋', hi: 'अल्टीमेट टिक-टैक-टो', es: 'Tres en raya total', de: 'Ultimatives Tic-Tac-Toe' },
     d: { en: 'Nine boards in one. Your move decides where your opponent plays next.', zh: '九个棋盘合一。你的落子决定对手下一步在哪下。', hi: 'एक में नौ बोर्ड। आपकी चाल तय करती है कि विरोधी अगली चाल कहाँ चलेगा।', es: 'Nueve tableros en uno. Tu jugada decide dónde juega el rival.', de: 'Neun Bretter in einem. Dein Zug bestimmt, wo der Gegner als Nächstes spielt.' } },
 
