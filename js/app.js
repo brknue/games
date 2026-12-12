@@ -68,13 +68,16 @@
       views.appendChild(h('button', { type: 'button', 'aria-pressed': String(view === v[0]), onclick: function () { view = v[0]; C.store.set('view', view); [].forEach.call(views.children, function (b) { b.setAttribute('aria-pressed', String(b.textContent === t(view))); }); draw(); } }, v[1]));
     });
     function item(g) {
-      return h('a', { class: 'gitem', href: '#play/' + g.id, 'data-id': g.id },
+      return h('a', { class: 'gitem', href: g.open || '#play/' + g.id, 'data-id': g.id },
         h('span', { class: 'gicon', 'aria-hidden': 'true', text: g.i }),
         h('span', { class: 'gtext' }, h('span', { class: 'name', text: C.tr(g.n) }), h('span', { class: 'desc', text: C.tr(g.d) }), h('span', { class: 'meta', text: playersLabel(g) + (g.min > 1 ? ' · ' + t('online') : '') })));
     }
     function draw() {
       var words = norm(search.value).split(/\s+/).filter(Boolean);
-      var res = C.CATALOG.filter(function (g) {
+      var chess = ((window.CRB_CATALOG || {}).games || []).map(p => ({
+        id:p.id, open:p.open, n:{en:p.name}, d:p.desc, i:'♞', c:2, min:1, max:p.id === 'rookstorm' ? 4 : 2
+      }));
+      var res = C.CATALOG.concat(chess).filter(function (g) {
         var hay = norm([g.id, C.tr(g.n), C.tr(g.d), g.n.en, g.d.en].join(' '));
         if (!words.every(function (w) { return hay.indexOf(w) >= 0; })) return false;
         if (filt === 'all') return true;
