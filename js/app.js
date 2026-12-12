@@ -59,7 +59,10 @@
     var views = h('span', { class: 'views', role: 'group' });
     var count = h('span', { class: 'count', 'aria-live': 'polite' });
     var list = h('div', { id: 'list' });
-    app.append(search, h('div', { class: 'bar' }, chipWrap, views), count, list);
+    const choose = h('button', { type:'button', class:'crb-extra', text:({de:'Zufälliges Spiel',tr:'Rastgele oyun',es:'Juego al azar',zh:'随机游戏',hi:'कोई भी खेल'})[C.lang]||'Random game' });
+    const row=h('div',{class:'bar'},count,choose);
+    app.append(search, h('div', { class: 'bar' }, chipWrap, views), row, list);
+    try { search.value=sessionStorage.getItem('crbg.query')||''; } catch {}
     var F = [['all', t('all')], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['6', t('cat6s')]];
     F.forEach(function (f) {
       chips.appendChild(h('button', { type: 'button', 'aria-pressed': String(filt === f[0]), title: f[0] === 'all' ? t('all') : f[0] === '6' ? t('cat6') : (f[0] === '1' ? t('pl1') : t('pln', { n: f[0] })), onclick: function () { filt = f[0]; C.store.set('filter', filt); [].forEach.call(chips.children, function (b, i) { b.setAttribute('aria-pressed', String(F[i][0] === filt)); }); draw(); } }, f[1]));
@@ -73,6 +76,7 @@
         h('span', { class: 'gtext' }, h('span', { class: 'name', text: C.tr(g.n) }), h('span', { class: 'desc', text: C.tr(g.d) }), h('span', { class: 'meta', text: playersLabel(g) + (g.min > 1 ? ' · ' + t('online') : '') })));
     }
     function draw() {
+      try {sessionStorage.setItem('crbg.query',search.value)} catch {}
       var words = norm(search.value).split(/\s+/).filter(Boolean);
       var chess = ((window.CRB_CATALOG || {}).games || []).map(p => ({
         id:p.id, open:p.open, n:{en:p.name}, d:p.desc, i:'♞', c:2, min:1, max:p.id === 'rookstorm' ? 4 : 2
@@ -87,6 +91,12 @@
       if (filt !== 'all') { var n = +filt; res.sort(function (a, b) { return (a.c === n ? 0 : 1) - (b.c === n ? 0 : 1) || a.c - b.c; }); }
       list.innerHTML = ''; list.className = view;
       count.textContent = t('count', { n: res.length });
+      choose.disabled=!res.length;
+      choose.onclick=()=>{
+        if (!res.length) return;
+        const pick=res[Math.floor(Math.random()*res.length)];
+        location.href=pick.open||'#play/'+pick.id;
+      };
       if (!res.length) { list.appendChild(h('p', { class: 'empty', text: t('none') })); return; }
       if (filt === 'all' && !words.length) {
         [1, 2, 3, 4, 5, 6].forEach(function (c) {
@@ -102,7 +112,7 @@
     requestAnimationFrame(function () { window.scrollTo(0, scrollY || 0); });
     var onScroll = function () { C.store.set('scroll', window.scrollY); };
     window.addEventListener('scroll', onScroll, { passive: true });
-    rerender = function () { var v = search.value; showMenu(); $('q').value = v; $('q').dispatchEvent(new Event('input')); };
+    rerender = function () { var v = search.value; window.removeEventListener('scroll',onScroll); showMenu(); $('q').value = v; $('q').dispatchEvent(new Event('input')); };
     cleanup = function () { window.removeEventListener('scroll', onScroll); };
   }
 
@@ -538,7 +548,7 @@
     if (!force && key === lastRoute) return;
     if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
     rerender = null; lastRoute = key;
-    document.querySelectorAll('dialog').forEach(function (d) { d.remove(); });
+    document.querySelectorAll('dialog:not(.crb-finder)').forEach(function (d) { d.remove(); });
     if ((p[0] === 'play' || p[0] === 'host') && CAT[p[1]]) openGame(p[1], p[0] === 'host' ? undefined : null);
     else if (p[0] === 'join' && CAT[p[1]] && p[2]) openGame(p[1], { room: p[2], bi: +p[3] || 0 });
     else showMenu();
