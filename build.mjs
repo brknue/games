@@ -2,7 +2,7 @@
 // Also checks that every catalog entry has a game file. Run: node build.mjs
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-const files = ['js/i18n.js', 'js/catalog.js', 'js/core.js', 'js/qr.js', 'js/app.js', 'css/app.css', ...readdirSync('games').map(f => 'games/' + f)];
+const files = ['js/i18n.js', 'js/catalog.js', 'js/core.js', 'js/qr.js', 'js/extras.js', 'js/app.js', 'css/app.css', ...readdirSync('games').map(f => 'games/' + f)];
 const h = createHash('sha1'); files.forEach(f => h.update(readFileSync(f)));
 const ver = h.digest('hex').slice(0, 10);
 let html = readFileSync('index.html', 'utf8');
