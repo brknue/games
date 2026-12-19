@@ -183,3 +183,6 @@ input.txt{height:42px;border:1px solid var(--line);border-radius:8px;padding:0 1
 .table .btn{color:var(--fg)}
 .hop .hc.can{cursor:pointer}
 .chipwrap{display:flex;align-items:center;gap:6px;max-width:100%}.chiplbl{font-size:18px}.chips button{min-width:38px;padding:6px 10px}
+
+.badges{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}.badges li{padding:8px;border:1px solid var(--line);border-radius:8px;color:var(--mut)}.badges li.ok{color:var(--fg)}
+.setup textarea,.setup select{width:100%;margin:6px 0;padding:8px;font:inherit;background:none;color:inherit;border:1px solid var(--line);border-radius:8px}

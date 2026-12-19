@@ -60,7 +60,11 @@
     var count = h('span', { class: 'count', 'aria-live': 'polite' });
     var list = h('div', { id: 'list' });
     const choose = h('button', { type:'button', class:'crb-extra', text:({de:'Zufälliges Spiel',tr:'Rastgele oyun',es:'Juego al azar',zh:'随机游戏',hi:'कोई भी खेल'})[C.lang]||'Random game' });
-    const row=h('div',{class:'bar'},count,choose);
+    const X=C.extras;
+    const daily=h('a',{class:'crb-extra',href:'#daily',text:'📅 Daily'});
+    const prof=h('button',{type:'button',class:'crb-extra',text:'👤 Profile',onclick:X.profile});
+    const tour=h('a',{class:'crb-extra',href:'#tournament',text:'🏆 Tournament'});
+    const row=h('div',{class:'bar'},count,h('span',{class:'brow'},daily,tour,prof,choose));
     app.append(search, h('div', { class: 'bar' }, chipWrap, views), row, list);
     try { search.value=sessionStorage.getItem('crbg.query')||''; } catch {}
     var F = [['all', t('all')], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['6', t('cat6s')]];
@@ -147,15 +151,16 @@
   function goMenu() { location.hash = ''; }
 
   /* ---------- open a game (setup / lobby) ---------- */
-  function openGame(id, join) {
+  function openGame(id, join, isDaily) {
     var meta = CAT[id];
+    if (!join) C.extras.played(id);
     var fr = frame(meta, function () { leave(); });
     var leaveFn = null;
     function leave() { if (leaveFn && !leaveFn()) return; goMenu(); }
     fr.body.appendChild(h('p', { class: 'note center', text: '…' }));
     C.load(id).then(function (g) {
       fr.rulesBtn.onclick = function () { rulesDialog(g, meta); };
-      if (g.solo) return startSolo(g, meta, fr);
+      if (g.solo) return startSolo(g, meta, fr, isDaily);
       if (join) return startGuest(g, meta, fr, join, function (f) { leaveFn = f; });
       if (join === undefined && location.hash.indexOf('#host/') === 0) {
         var p = location.hash.slice(1).split('/');
@@ -168,19 +173,24 @@
   }
 
   /* ---------- solo ---------- */
-  function startSolo(g, meta, fr) {
+  function startSolo(g, meta, fr, isDaily) {
     fr.body.innerHTML = '';
     var stage = h('div', { class: 'stage solo' });
     fr.body.appendChild(stage);
-    var ui = soloUI(g, meta);
+    var day = isDaily ? C.extras.today() : null, unseed = day ? C.extras.seedRandom(day) : null;
+    var ui = soloUI(g, meta, day);
+    if (day) fr.body.insertBefore(h('p', { class: 'note center', text: '📅 Daily challenge ' + day + ' · same puzzle for everyone today' }), stage);
     var stop = g.start(stage, ui);
-    cleanup = function () { if (typeof stop === 'function') stop(); };
+    cleanup = function () { if (unseed) unseed(); if (typeof stop === 'function') stop(); };
   }
-  function soloUI(g, meta) {
+  function soloUI(g, meta, day) {
     return {
       t: function (k, v) { return C.gt(g, k, v); },
       h: h, C: C, id: g.id,
-      best: function (key, val, lower) { return C.best(g.id + '.' + key, val, lower); }
+      best: function (key, val, lower) {
+        if (val != null) { C.extras.won(); if (day) C.extras.dailyDone(g.id, val); }
+        return C.best(g.id + '.' + key, val, lower);
+      }
     };
   }
 
@@ -202,6 +212,7 @@
         h('b', { text: n }),
         h('button', { type: 'button', class: 'iconbtn', text: '+', disabled: n >= g.max ? true : null, 'aria-label': '+', onclick: function () { n++; draw(); } }));
       if (g.min !== g.max) box.appendChild(stepper);
+      if (C.extras.LEVEL_GAMES.indexOf(g.id) >= 0) box.appendChild(C.extras.levelPicker());
       var list = h('div', { class: 'seats' });
       for (var i = 0; i < n; i++) (function (i) {
         var s = seats[i];
@@ -492,6 +503,7 @@
       schedule();
     }
     function commit(ns) {
+      if (ns.over && !st.over && mode !== 'guest' && seats.some(function (s) { return s.bot; }) && (ns.winners || []).some(function (w) { return seats[w] && !seats[w].bot; })) C.extras.won();
       st = ns; seq++;
       if (onCommit) onCommit(st, seq);
       render();
@@ -517,7 +529,7 @@
         for (var k = 0; k < a.length; k++) {
           var p = a[k];
           if (active().indexOf(p) < 0) continue;
-          var mv = g.bot ? g.bot(st, p, ui) : null;
+          var mv = g.bot && Math.random() >= C.extras.randomChance(g.id) ? g.bot(st, p, ui) : null;
           if (mv === false) continue;
           if (mv == null) { var ms = g.moves(st, p); if (!ms || !ms.length) continue; mv = C.pick(ms); }
           if (!doAct(p, mv)) { var ms2 = g.moves(st, p) || []; if (ms2.length) doAct(p, C.pick(ms2)); }
@@ -550,6 +562,8 @@
     rerender = null; lastRoute = key;
     document.querySelectorAll('dialog:not(.crb-finder)').forEach(function (d) { d.remove(); });
     if ((p[0] === 'play' || p[0] === 'host') && CAT[p[1]]) openGame(p[1], p[0] === 'host' ? undefined : null);
+    else if (p[0] === 'daily') openGame(C.extras.dailyGame(), null, true);
+    else if (p[0] === 'tournament') { document.body.classList.add('playing'); C.extras.tournament(app); rerender = function () { route(true); }; }
     else if (p[0] === 'join' && CAT[p[1]] && p[2]) openGame(p[1], { room: p[2], bi: +p[3] || 0 });
     else showMenu();
   }
