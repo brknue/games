@@ -1,6 +1,6 @@
 # CrbG
 
-**63 free games for 1 to 10 players** – play on one device or invite friends with a link.
+**64 free games for 1 to 10 players** – play on one device or invite friends with a link.
 
 **Play: https://brknue.github.io/games/**
 

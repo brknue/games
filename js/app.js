@@ -64,7 +64,8 @@
     const daily=h('a',{class:'crb-extra',href:'#daily',text:'📅 Daily'});
     const prof=h('button',{type:'button',class:'crb-extra',text:'👤 Profile',onclick:X.profile});
     const tour=h('a',{class:'crb-extra',href:'#tournament',text:'🏆 Tournament'});
-    const row=h('div',{class:'bar'},count,h('span',{class:'brow'},daily,tour,prof,choose));
+    const league=h('a',{class:'crb-extra',href:'#league',text:'🏁 League'});
+    const row=h('div',{class:'bar'},count,h('span',{class:'brow'},daily,league,tour,prof,choose));
     app.append(search, h('div', { class: 'bar' }, chipWrap, views), row, list);
     try { search.value=sessionStorage.getItem('crbg.query')||''; } catch {}
     var F = [['all', t('all')], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['6', t('cat6s')]];
@@ -417,6 +418,7 @@
     var st = R && R.st ? R.st : g.setup(seats.length, {});
     var seq = R ? R.seq : 0, stopped = false, botT = null, tickT = null, shown = -1, lastMe = -1;
     var offset = gopt.offset || 0;
+    var moveLog = R && R.st ? null : [];   // for replays; unknown when a saved game is resumed
     var humans = seats.filter(function (s) { return !s.bot; }).length;
     fr.body.innerHTML = '';
     var strip = h('div', { class: 'strip' });
@@ -498,7 +500,9 @@
       if (st.over) {
         overbar.innerHTML = '';
         overbar.append(h('b', { text: statusText(me) }), h('div', { class: 'brow' },
-          mode !== 'guest' ? C.btn(t('again'), again, 'primary') : null, C.btn(t('menu'), function () { location.hash = ''; })));
+          mode !== 'guest' ? C.btn(t('again'), again, 'primary') : null,
+          moveLog && C.extras.REPLAY.indexOf(g.id) >= 0 ? C.btn('🔁 Share replay', function () { C.extras.shareReplay(g.id, seats.map(function (x) { return x.name; }), moveLog); }) : null,
+          C.btn(t('menu'), function () { location.hash = ''; })));
       }
       schedule();
     }
@@ -514,11 +518,12 @@
       var s2 = C.clone(st);
       var ok; try { ok = g.apply(s2, p, a); } catch (e) { console.error(e); ok = false; }
       if (!ok) return false;
+      if (moveLog) moveLog.push(a);
       if (mode === 'local' && isHidden() && humans > 1) { /* keep cover logic */ }
       commit(s2);
       return true;
     }
-    function again() { shown = -1; ui.mem = {}; st = g.setup(seats.length, {}); seq++; if (onCommit) onCommit(st, seq); render(); }
+    function again() { shown = -1; ui.mem = {}; moveLog = []; st = g.setup(seats.length, {}); seq++; if (onCommit) onCommit(st, seq); render(); }
     function schedule() {
       if (mode === 'guest' || stopped) return;
       clearTimeout(botT);
@@ -563,6 +568,8 @@
     document.querySelectorAll('dialog:not(.crb-finder)').forEach(function (d) { d.remove(); });
     if ((p[0] === 'play' || p[0] === 'host') && CAT[p[1]]) openGame(p[1], p[0] === 'host' ? undefined : null);
     else if (p[0] === 'daily') openGame(C.extras.dailyGame(), null, true);
+    else if (p[0] === 'league') { document.body.classList.add('playing'); C.extras.league(app, p[1]); }
+    else if (p[0] === 'replay') { document.body.classList.add('playing'); C.extras.replay(app, p[1], p[2]); }
     else if (p[0] === 'tournament') { document.body.classList.add('playing'); C.extras.tournament(app); rerender = function () { route(true); }; }
     else if (p[0] === 'join' && CAT[p[1]] && p[2]) openGame(p[1], { room: p[2], bi: +p[3] || 0 });
     else showMenu();
