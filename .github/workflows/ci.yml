@@ -1,0 +1,26 @@
+name: CI
+
+# Runs on every pull request and push to main, so a PR shows green or red before it is merged.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund jsdom@24
+      - name: Catalog and version stamp are current
+        run: node build.mjs && git diff --exit-code index.html
+      - run: node test/extras.js
+        env: { JSDOM: jsdom }
+      - run: node test/run.js --n=2
+        env: { JSDOM: jsdom }
